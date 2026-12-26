@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#059669" />
+  <rect x="0.6" y="0.6" width="46.8" height="46.8" rx="11.4" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" />
+  <path
+    d="M14.25 13.875C14.25 12.8395 15.0895 12 16.125 12H30.375L34.5 16.125V16.5C34.5 17.3284 33.8284 18 33 18H20.25V22.125H29.25C30.2855 22.125 31.125 22.9645 31.125 24V25.5C31.125 26.5355 30.2855 27.375 29.25 27.375H20.25V34.125C20.25 35.1605 19.4105 36 18.375 36H16.125C15.0895 36 14.25 35.1605 14.25 34.125V13.875Z"
+    fill="#FFFFFF"
+  />
+  <rect x="26.625" y="30.75" width="7.875" height="5.25" rx="1.875" fill="#A7F3D0" />
+  <text
+    x="62"
+    y="32.5"
+    fill="#18181B"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="-0.6"
+  >
+    Fynvoro
+  </text>
+</svg>

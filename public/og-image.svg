@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#FAFAF9" />
+  <rect x="0" y="0" width="1200" height="8" fill="#059669" />
+
+  <!-- Subtle minimalist grid/frame -->
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2" />
+
+  <!-- Left brand column -->
+  <g transform="translate(108, 152)">
+    <!-- Fynvoro Logo Mark (72x72) -->
+    <rect width="72" height="72" rx="18" fill="#059669" />
+    <path
+      d="M21.375 20.8125C21.375 19.2592 22.6342 18 24.1875 18H45.5625L51.75 24.1875V24.75C51.75 25.9926 50.7426 27 49.5 27H30.375V33.1875H43.875C45.4283 33.1875 46.6875 34.4467 46.6875 36V38.25C46.6875 39.8033 45.4283 41.0625 43.875 41.0625H30.375V51.1875C30.375 52.7408 29.1158 54 27.5625 54H24.1875C22.6342 54 21.375 52.7408 21.375 51.1875V20.8125Z"
+      fill="#FFFFFF"
+    />
+    <rect x="39.9375" y="46.125" width="11.8125" height="7.875" rx="2.8" fill="#A7F3D0" />
+
+    <text
+      x="0"
+      y="148"
+      fill="#18181B"
+      font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      font-size="64"
+      font-weight="700"
+      letter-spacing="-2"
+    >
+      Fynvoro
+    </text>
+
+    <text
+      x="0"
+      y="204"
+      fill="#52525B"
+      font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      font-size="28"
+      font-weight="500"
+      letter-spacing="-0.4"
+    >
+      Invoicing, made effortless.
+    </text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 250)">
+      <rect width="166" height="40" rx="20" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+      <text x="83" y="25" text-anchor="middle" fill="#047857" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600">
+        Live A4 Preview
+      </text>
+
+      <rect x="180" width="160" height="40" rx="20" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1.5" />
+      <text x="260" y="25" text-anchor="middle" fill="#3F3F46" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600">
+        Multi-page PDF
+      </text>
+
+      <rect x="354" width="154" height="40" rx="20" fill="#F5F5F4" stroke="#E7E5E4" stroke-width="1.5" />
+      <text x="431" y="25" text-anchor="middle" fill="#3F3F46" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600">
+        100% Private
+      </text>
+    </g>
+  </g>
+
+  <!-- Right stylized A4 invoice preview card -->
+  <g transform="translate(720, 102)">
+    <rect width="368" height="430" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2" />
+    <rect width="368" height="6" rx="3" fill="#059669" />
+
+    <!-- Header row -->
+    <rect x="28" y="34" width="32" height="32" rx="8" fill="#18181B" />
+    <rect x="28" y="78" width="128" height="12" rx="4" fill="#18181B" />
+    <rect x="28" y="98" width="96" height="8" rx="4" fill="#D4D4D8" />
+
+    <text x="340" y="48" text-anchor="end" fill="#059669" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="2">
+      INVOICE
+    </text>
+    <text x="340" y="70" text-anchor="end" fill="#18181B" font-family="Inter, -apple-system, sans-serif" font-size="17" font-weight="700">
+      INV-2026-1042
+    </text>
+
+    <line x1="28" y1="126" x2="340" y2="126" stroke="#E4E4E7" stroke-width="1.5" />
+
+    <!-- Bill to + Amount due box -->
+    <rect x="28" y="144" width="60" height="7" rx="3.5" fill="#A1A1AA" />
+    <rect x="28" y="160" width="118" height="10" rx="4" fill="#27272A" />
+    <rect x="28" y="178" width="94" height="7" rx="3.5" fill="#D4D4D8" />
+
+    <rect x="206" y="140" width="134" height="58" rx="10" fill="#FAFAF9" stroke="#E7E5E4" stroke-width="1.5" />
+    <text x="326" y="160" text-anchor="end" fill="#71717A" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">
+      AMOUNT DUE
+    </text>
+    <text x="326" y="184" text-anchor="end" fill="#18181B" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="700">
+      $13,018.37
+    </text>
+
+    <!-- Table header -->
+    <rect x="28" y="216" width="312" height="24" rx="4" fill="#FAFAF9" />
+    <rect x="38" y="225" width="76" height="6" rx="3" fill="#A1A1AA" />
+    <rect x="278" y="225" width="52" height="6" rx="3" fill="#A1A1AA" />
+
+    <!-- Table rows -->
+    <rect x="38" y="256" width="152" height="8" rx="4" fill="#27272A" />
+    <rect x="38" y="270" width="116" height="6" rx="3" fill="#D4D4D8" />
+    <rect x="272" y="256" width="58" height="8" rx="4" fill="#18181B" />
+    <line x1="28" y1="288" x2="340" y2="288" stroke="#F4F4F5" stroke-width="1.5" />
+
+    <rect x="38" y="302" width="136" height="8" rx="4" fill="#27272A" />
+    <rect x="38" y="316" width="104" height="6" rx="3" fill="#D4D4D8" />
+    <rect x="272" y="302" width="58" height="8" rx="4" fill="#18181B" />
+    <line x1="28" y1="334" x2="340" y2="334" stroke="#F4F4F5" stroke-width="1.5" />
+
+    <!-- Summary box -->
+    <rect x="192" y="352" width="148" height="36" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+    <text x="206" y="375" fill="#047857" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700">
+      TOTAL
+    </text>
+    <text x="328" y="375" text-anchor="end" fill="#18181B" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="700">
+      $13,018.37
+    </text>
+  </g>
+</svg>
