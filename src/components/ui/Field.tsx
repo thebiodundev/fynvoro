@@ -24,20 +24,22 @@ export function Field({
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <label
           htmlFor={htmlFor}
-          className="text-xs font-medium tracking-[-0.005em] text-zinc-700"
+          className="text-xs font-medium tracking-[-0.005em] text-zinc-700 dark:text-[#F1F5F2]"
         >
           {label}
           {required && (
-            <span className="ml-0.5 text-emerald-600" aria-hidden="true">
+            <span className="ml-0.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
               *
             </span>
           )}
         </label>
-        {hint && <span className="text-[11px] text-zinc-400">{hint}</span>}
+        {hint && (
+          <span className="text-[11px] text-zinc-400 dark:text-[#A0AAA4]">{hint}</span>
+        )}
       </div>
       {children}
       {error && (
-        <p className="mt-1 text-xs font-medium text-rose-600" role="alert">
+        <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
           {error}
         </p>
       )}

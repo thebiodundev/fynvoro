@@ -14,6 +14,7 @@ import { InvoiceEditor } from './components/InvoiceEditor';
 import { InvoicePreview } from './components/InvoicePreview';
 import { InvoiceSheet } from './components/InvoiceSheet';
 import { Navbar } from './components/Navbar';
+import { useTheme } from './hooks/useTheme';
 import type { InvoiceData } from './types/invoice';
 import { calculateInvoiceTotals } from './utils/calculations';
 import { formatCurrency } from './utils/currency';
@@ -30,6 +31,7 @@ interface ToastMessage {
 }
 
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const [invoice, setInvoice] = useState<InvoiceData>(() => createSampleInvoice());
   const [mobileTab, setMobileTab] = useState<MobileTab>('editor');
   const [showValidation, setShowValidation] = useState(false);
@@ -145,9 +147,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-zinc-900">
+    <div className="min-h-screen bg-[#FAFAF9] text-zinc-900 transition-colors duration-200 dark:bg-[#101312] dark:text-[#F1F5F2]">
       {/* Top Navigation */}
       <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
         exportState={exportState}
         onLoadSample={handleLoadSample}
         onReset={handleReset}
@@ -157,12 +161,12 @@ export function App() {
       />
 
       {/* Mobile View Switcher (< lg) */}
-      <div className="no-print sticky top-16 z-20 border-b border-stone-200/80 bg-[#FAFAF9]/95 px-4 py-2.5 backdrop-blur-md lg:hidden">
+      <div className="no-print sticky top-16 z-20 border-b border-stone-200/80 bg-[#FAFAF9]/95 px-4 py-2.5 backdrop-blur-md transition-colors duration-200 lg:hidden dark:border-[#303A34] dark:bg-[#101312]/95">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label="Workspace view"
-            className="grid flex-1 grid-cols-2 rounded-xl border border-stone-200 bg-stone-100/80 p-1"
+            className="grid flex-1 grid-cols-2 rounded-xl border border-stone-200 bg-stone-100/80 p-1 dark:border-[#303A34] dark:bg-[#181D1B]"
           >
             <button
               type="button"
@@ -171,8 +175,8 @@ export function App() {
               onClick={() => setMobileTab('editor')}
               className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
                 mobileTab === 'editor'
-                  ? 'bg-white text-zinc-950 shadow-xs'
-                  : 'text-zinc-500 hover:text-zinc-800'
+                  ? 'bg-white text-zinc-950 shadow-xs dark:bg-[#202724] dark:text-[#F1F5F2]'
+                  : 'text-zinc-500 hover:text-zinc-800 dark:text-[#A0AAA4] dark:hover:text-[#F1F5F2]'
               }`}
             >
               <FileEdit className="h-3.5 w-3.5" />
@@ -185,23 +189,23 @@ export function App() {
               onClick={() => setMobileTab('preview')}
               className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
                 mobileTab === 'preview'
-                  ? 'bg-white text-zinc-950 shadow-xs'
-                  : 'text-zinc-500 hover:text-zinc-800'
+                  ? 'bg-white text-zinc-950 shadow-xs dark:bg-[#202724] dark:text-[#F1F5F2]'
+                  : 'text-zinc-500 hover:text-zinc-800 dark:text-[#A0AAA4] dark:hover:text-[#F1F5F2]'
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
               Preview
-              <span className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 tabular-nums">
+              <span className="rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 tabular-nums dark:bg-[#181D1B] dark:text-[#A0AAA4]">
                 {pages.length}p
               </span>
             </button>
           </div>
 
           <div className="shrink-0 text-right">
-            <p className="text-[10px] font-medium tracking-wider text-zinc-400 uppercase">
+            <p className="text-[10px] font-medium tracking-wider text-zinc-400 uppercase dark:text-[#A0AAA4]">
               Total
             </p>
-            <p className="text-xs font-bold text-zinc-900 tabular-nums">
+            <p className="text-xs font-bold text-zinc-900 tabular-nums dark:text-[#F1F5F2]">
               {formatCurrency(totals.total, invoice.meta.currency)}
             </p>
           </div>
@@ -215,15 +219,15 @@ export function App() {
           <div className={mobileTab === 'editor' ? 'block' : 'hidden lg:block'}>
             <div className="mb-5 flex items-center justify-between px-1">
               <div>
-                <h1 className="text-lg font-semibold tracking-[-0.02em] text-zinc-950">
+                <h1 className="text-lg font-semibold tracking-[-0.02em] text-zinc-950 dark:text-[#F1F5F2]">
                   Invoice Editor
                 </h1>
-                <p className="mt-0.5 text-xs text-zinc-500">
+                <p className="mt-0.5 text-xs text-zinc-500 dark:text-[#A0AAA4]">
                   Edit fields below — your A4 invoice updates instantly.
                 </p>
               </div>
-              <div className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800 sm:inline-flex">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              <div className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800 sm:inline-flex dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 Private · Browser only
               </div>
             </div>
@@ -249,7 +253,7 @@ export function App() {
                 type="button"
                 onClick={handlePrint}
                 disabled={exportState !== 'idle'}
-                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs"
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs transition-colors hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#303A34] dark:bg-[#181D1B] dark:text-[#F1F5F2] dark:hover:bg-[#202724]"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Print
@@ -258,10 +262,10 @@ export function App() {
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={exportState !== 'idle'}
-                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs"
+                className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs transition-colors hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#303A34] dark:bg-[#181D1B] dark:text-[#F1F5F2] dark:hover:bg-[#202724]"
               >
                 {exportState === 'png' ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
                 ) : (
                   <ImageDown className="h-3.5 w-3.5" />
                 )}
@@ -298,7 +302,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed right-4 bottom-5 z-50 flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg sm:right-6"
+          className="no-print fixed right-4 bottom-5 z-50 flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg sm:right-6 dark:border-[#303A34] dark:bg-[#202724] dark:text-[#F1F5F2]"
         >
           {toast.tone === 'success' ? (
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />

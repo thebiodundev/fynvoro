@@ -64,7 +64,7 @@ export function BusinessDetails({
       <div className="space-y-4">
         {/* Logo uploader */}
         <div>
-          <span className="mb-1.5 block text-xs font-medium text-zinc-700">
+          <span className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-[#F1F5F2]">
             Business Logo
           </span>
           <input
@@ -79,9 +79,9 @@ export function BusinessDetails({
           />
 
           {business.logoDataUrl ? (
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/70 p-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/70 p-3 dark:border-[#303A34] dark:bg-[#202724]">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-stone-200 bg-white p-1.5 shadow-2xs">
+                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-stone-200 bg-white p-1.5 shadow-2xs dark:border-[#303A34] dark:bg-white/95">
                   <img
                     src={business.logoDataUrl}
                     alt="Business logo preview"
@@ -89,8 +89,10 @@ export function BusinessDetails({
                   />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-zinc-800">Logo uploaded</p>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-xs font-medium text-zinc-800 dark:text-[#F1F5F2]">
+                    Logo uploaded
+                  </p>
+                  <p className="text-[11px] text-zinc-500 dark:text-[#A0AAA4]">
                     Stored locally in browser memory
                   </p>
                 </div>
@@ -99,7 +101,7 @@ export function BusinessDetails({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-stone-300 hover:bg-stone-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-stone-300 hover:bg-stone-50 dark:border-[#303A34] dark:bg-[#181D1B] dark:text-[#F1F5F2] dark:hover:border-[#425048] dark:hover:bg-[#262F2B]"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   Replace
@@ -111,7 +113,7 @@ export function BusinessDetails({
                     updateField('logoDataUrl', null);
                   }}
                   aria-label="Remove business logo"
-                  className="inline-flex items-center justify-center rounded-lg border border-transparent p-1.5 text-zinc-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                  className="inline-flex items-center justify-center rounded-lg border border-transparent p-1.5 text-zinc-400 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:text-[#A0AAA4] dark:hover:border-rose-500/35 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -133,29 +135,29 @@ export function BusinessDetails({
               }}
               className={`group flex w-full items-center gap-3.5 rounded-xl border border-dashed px-4 py-3.5 text-left transition-all ${
                 isDragging
-                  ? 'border-emerald-500 bg-emerald-50/60'
-                  : 'border-stone-300 bg-stone-50/50 hover:border-emerald-500/70 hover:bg-emerald-50/30'
+                  ? 'border-emerald-500 bg-emerald-50/60 dark:border-emerald-400 dark:bg-emerald-500/15'
+                  : 'border-stone-300 bg-stone-50/50 hover:border-emerald-500/70 hover:bg-emerald-50/30 dark:border-[#303A34] dark:bg-[#202724]/70 dark:hover:border-emerald-500/60 dark:hover:bg-emerald-500/10'
               }`}
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-zinc-500 transition-colors group-hover:border-emerald-200 group-hover:text-emerald-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-zinc-500 transition-colors group-hover:border-emerald-200 group-hover:text-emerald-600 dark:border-[#303A34] dark:bg-[#181D1B] dark:text-[#A0AAA4] dark:group-hover:border-emerald-500/40 dark:group-hover:text-emerald-400">
                 <ImagePlus className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-medium text-zinc-800">
+                <p className="text-xs font-medium text-zinc-800 dark:text-[#F1F5F2]">
                   Upload logo or drag & drop
                 </p>
-                <p className="mt-0.5 text-[11px] text-zinc-500">
+                <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-[#A0AAA4]">
                   PNG, JPG, WebP, or SVG up to 2 MB
                 </p>
               </div>
-              <span className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors group-hover:border-emerald-200 group-hover:text-emerald-700">
+              <span className="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors group-hover:border-emerald-200 group-hover:text-emerald-700 dark:border-[#303A34] dark:bg-[#181D1B] dark:text-[#F1F5F2] dark:group-hover:border-emerald-500/40 dark:group-hover:text-emerald-300">
                 Browse
               </span>
             </button>
           )}
 
           {logoError && (
-            <p className="mt-1.5 text-xs font-medium text-rose-600" role="alert">
+            <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
               {logoError}
             </p>
           )}

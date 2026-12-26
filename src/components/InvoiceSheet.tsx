@@ -53,9 +53,10 @@ export function InvoiceSheet({
         height: `${A4_HEIGHT_PX}px`,
         backgroundColor: '#FFFFFF',
         color: '#18181B',
+        colorScheme: 'light',
         fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
-      className={`relative flex flex-col overflow-hidden bg-white text-[#18181B] ${className}`}
+      className={`invoice-sheet-paper relative flex flex-col overflow-hidden bg-white text-[#18181B] ${className}`}
     >
       {/* Top subtle emerald brand hairline */}
       <div

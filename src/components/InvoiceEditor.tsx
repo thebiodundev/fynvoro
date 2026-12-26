@@ -34,21 +34,21 @@ export function InvoiceEditor({
       {showValidation && !validation.isValid && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 shadow-2xs"
+          className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 shadow-2xs dark:border-rose-500/40 dark:bg-rose-500/10"
         >
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-rose-900">
+              <p className="text-xs font-semibold text-rose-900 dark:text-rose-200">
                 Complete required fields before exporting
               </p>
-              <ul className="mt-1.5 space-y-1 text-xs text-rose-700">
+              <ul className="mt-1.5 space-y-1 text-xs text-rose-700 dark:text-rose-300">
                 {validation.errors.map((err) => (
                   <li key={err.field}>
                     <button
                       type="button"
                       onClick={() => scrollToSection(err.section)}
-                      className="text-left underline decoration-rose-300 underline-offset-2 transition-colors hover:text-rose-900"
+                      className="text-left underline decoration-rose-300 underline-offset-2 transition-colors hover:text-rose-900 dark:decoration-rose-500/50 dark:hover:text-rose-100"
                     >
                       {err.message}
                     </button>

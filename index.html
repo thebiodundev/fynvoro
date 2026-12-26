@@ -61,6 +61,32 @@
       content="Fynvoro — Invoicing, made effortless."
     />
 
+    <!-- Theme initialization (prevents flash of wrong theme) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('fynvoro-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#101312' : '#059669');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Structured Data -->
     <script type="application/ld+json">
       {
@@ -78,7 +104,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#FAFAF9] text-[#18181B] antialiased selection:bg-emerald-100 selection:text-emerald-900">
+  <body class="bg-[#FAFAF9] text-[#18181B] antialiased selection:bg-emerald-100 selection:text-emerald-900 dark:bg-[#101312] dark:text-[#F1F5F2] dark:selection:bg-emerald-500/25 dark:selection:text-emerald-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

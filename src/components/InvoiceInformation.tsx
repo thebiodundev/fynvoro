@@ -69,7 +69,7 @@ export function InvoiceInformation({
                 onClick={() => updateField('invoiceNumber', generateInvoiceNumber())}
                 title="Generate new invoice number"
                 aria-label="Generate new invoice number"
-                className="absolute right-2 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-stone-100 hover:text-zinc-700"
+                className="absolute right-2 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-stone-100 hover:text-zinc-700 dark:text-[#A0AAA4] dark:hover:bg-[#202724] dark:hover:text-[#F1F5F2]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
@@ -84,7 +84,11 @@ export function InvoiceInformation({
               className={`${getInputClasses()} cursor-pointer`}
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code}>
+                <option
+                  key={c.code}
+                  value={c.code}
+                  className="bg-white text-zinc-900 dark:bg-[#181D1B] dark:text-[#F1F5F2]"
+                >
                   {c.code} ({c.symbol}) — {c.name}
                 </option>
               ))}
@@ -131,7 +135,9 @@ export function InvoiceInformation({
 
         {/* Quick payment terms */}
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="mr-1 text-[11px] font-medium text-zinc-400">Quick terms:</span>
+          <span className="mr-1 text-[11px] font-medium text-zinc-400 dark:text-[#A0AAA4]">
+            Quick terms:
+          </span>
           {PAYMENT_TERMS.map((term) => {
             const targetDate = meta.issueDate
               ? addDaysToIsoDate(meta.issueDate, term.days)
@@ -144,8 +150,8 @@ export function InvoiceInformation({
                 onClick={() => applyPaymentTerm(term.days)}
                 className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-all ${
                   isActive
-                    ? 'border-emerald-600/30 bg-emerald-50 text-emerald-700'
-                    : 'border-stone-200 bg-stone-50/70 text-zinc-600 hover:border-stone-300 hover:bg-stone-100/80 hover:text-zinc-900'
+                    ? 'border-emerald-600/30 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                    : 'border-stone-200 bg-stone-50/70 text-zinc-600 hover:border-stone-300 hover:bg-stone-100/80 hover:text-zinc-900 dark:border-[#303A34] dark:bg-[#202724] dark:text-[#A0AAA4] dark:hover:border-[#425048] dark:hover:bg-[#262F2B] dark:hover:text-[#F1F5F2]'
                 }`}
               >
                 {term.label}
