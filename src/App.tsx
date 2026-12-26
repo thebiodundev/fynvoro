@@ -32,7 +32,7 @@ interface ToastMessage {
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const [invoice, setInvoice] = useState<InvoiceData>(() => createSampleInvoice());
+  const [invoice, setInvoice] = useState<InvoiceData>(() => createEmptyInvoice());
   const [mobileTab, setMobileTab] = useState<MobileTab>('editor');
   const [showValidation, setShowValidation] = useState(false);
   const [exportState, setExportState] = useState<ExportState>('idle');

@@ -49,10 +49,13 @@ export function Navbar({
           <button
             type="button"
             onClick={onLoadSample}
+            title="Load Sample Invoice"
+            aria-label="Load Sample Invoice"
             className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-stone-200 bg-white px-2.5 text-xs font-medium text-zinc-700 shadow-2xs transition-all hover:border-emerald-200 hover:bg-emerald-50/50 hover:text-emerald-800 sm:px-3 dark:border-[#303A34] dark:bg-[#202724] dark:text-[#F1F5F2] dark:hover:border-emerald-500/45 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
           >
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Sample Invoice</span>
+            <span className="hidden md:inline">Load Sample Invoice</span>
+            <span className="hidden sm:inline md:hidden">Load Sample</span>
             <span className="sm:hidden">Sample</span>
           </button>
 

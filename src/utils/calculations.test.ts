@@ -94,6 +94,50 @@ describe('Financial calculations', () => {
 });
 
 describe('Invoice validation', () => {
+  it('initializes an empty default invoice with no sample data and zero totals', () => {
+    const empty = createEmptyInvoice();
+    expect(empty.business).toEqual({
+      name: '',
+      logoDataUrl: null,
+      email: '',
+      phone: '',
+      address: '',
+      website: '',
+    });
+    expect(empty.client).toEqual({
+      name: '',
+      email: '',
+      phone: '',
+      address: '',
+    });
+    expect(empty.items).toEqual([]);
+    expect(empty.taxRate).toBe(0);
+    expect(empty.discountValue).toBe(0);
+    expect(empty.additional).toEqual({
+      paymentInstructions: '',
+      bankDetails: '',
+      notes: '',
+      terms: '',
+    });
+
+    const totals = calculateInvoiceTotals(
+      empty.items,
+      empty.taxRate,
+      empty.discountType,
+      empty.discountValue,
+      empty.meta.currency,
+    );
+    expect(totals.subtotal).toBe(0);
+    expect(totals.discountAmount).toBe(0);
+    expect(totals.taxAmount).toBe(0);
+    expect(totals.total).toBe(0);
+
+    const pages = paginateInvoice(empty);
+    expect(pages).toHaveLength(1);
+    expect(pages[0].showEmptyItemsState).toBe(true);
+    expect(pages[0].showSummary).toBe(true);
+  });
+
   it('flags missing required fields on an empty invoice', () => {
     const empty = createEmptyInvoice();
     const result = validateInvoice(empty);

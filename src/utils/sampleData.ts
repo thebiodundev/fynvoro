@@ -43,7 +43,7 @@ export function createEmptyInvoice(): InvoiceData {
       dueDate: addDaysToIsoDate(issueDate, 30),
       currency: 'USD',
     },
-    items: [createEmptyLineItem()],
+    items: [],
     taxRate: 0,
     discountType: 'percentage',
     discountValue: 0,
