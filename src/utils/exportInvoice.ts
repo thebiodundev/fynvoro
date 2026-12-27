@@ -1,5 +1,6 @@
 import { toCanvas, toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
+import { getSuggestedPdfFilename, sanitizePdfFilename } from './filename';
 import { A4_HEIGHT_PX, A4_WIDTH_PX } from './pagination';
 
 function sanitizeFilenamePart(raw: string): string {
@@ -32,6 +33,7 @@ async function waitForAssets(elements: HTMLElement[]): Promise<void> {
 export async function exportInvoiceToPdf(
   pageElements: HTMLElement[],
   invoiceNumber: string,
+  customFilename?: string,
 ): Promise<string> {
   if (pageElements.length === 0) {
     throw new Error('No invoice pages found to export.');
@@ -70,7 +72,9 @@ export async function exportInvoiceToPdf(
     pdf.addImage(dataUrl, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
   }
 
-  const filename = `Fynvoro-${sanitizeFilenamePart(invoiceNumber)}.pdf`;
+  const filename =
+    (customFilename ? sanitizePdfFilename(customFilename) : null) ??
+    `${getSuggestedPdfFilename(invoiceNumber)}.pdf`;
   pdf.save(filename);
   return filename;
 }

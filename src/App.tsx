@@ -14,6 +14,7 @@ import { InvoiceEditor } from './components/InvoiceEditor';
 import { InvoicePreview } from './components/InvoicePreview';
 import { InvoiceSheet } from './components/InvoiceSheet';
 import { Navbar } from './components/Navbar';
+import { PdfFilenameDialog } from './components/PdfFilenameDialog';
 import { useTheme } from './hooks/useTheme';
 import type { InvoiceData } from './types/invoice';
 import { calculateInvoiceTotals } from './utils/calculations';
@@ -36,6 +37,7 @@ export function App() {
   const [mobileTab, setMobileTab] = useState<MobileTab>('editor');
   const [showValidation, setShowValidation] = useState(false);
   const [exportState, setExportState] = useState<ExportState>('idle');
+  const [isPdfDialogOpen, setIsPdfDialogOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const captureStageRef = useRef<HTMLDivElement>(null);
@@ -95,14 +97,27 @@ export function App() {
     return false;
   };
 
-  const handleDownloadPdf = async () => {
+  const handleRequestDownloadPdf = () => {
     if (!ensureValidBeforeExport()) return;
+    setIsPdfDialogOpen(true);
+  };
+
+  const handleConfirmDownloadPdf = async (customFilename: string) => {
+    if (!ensureValidBeforeExport()) {
+      setIsPdfDialogOpen(false);
+      return;
+    }
 
     setExportState('pdf');
     try {
       const { exportInvoiceToPdf } = await import('./utils/exportInvoice');
       const pageEls = getExportPageElements();
-      const filename = await exportInvoiceToPdf(pageEls, invoice.meta.invoiceNumber);
+      const filename = await exportInvoiceToPdf(
+        pageEls,
+        invoice.meta.invoiceNumber,
+        customFilename,
+      );
+      setIsPdfDialogOpen(false);
       showToast(`Downloaded ${filename}`, 'success');
     } catch (error) {
       console.error('PDF export failed:', error);
@@ -155,7 +170,7 @@ export function App() {
         exportState={exportState}
         onLoadSample={handleLoadSample}
         onReset={handleReset}
-        onDownloadPdf={handleDownloadPdf}
+        onDownloadPdf={handleRequestDownloadPdf}
         onDownloadPng={handleDownloadPng}
         onPrint={handlePrint}
       />
@@ -296,6 +311,15 @@ export function App() {
           />
         ))}
       </div>
+
+      {/* Custom PDF Filename Dialog */}
+      <PdfFilenameDialog
+        isOpen={isPdfDialogOpen}
+        invoiceNumber={invoice.meta.invoiceNumber}
+        isExporting={exportState === 'pdf'}
+        onConfirm={handleConfirmDownloadPdf}
+        onCancel={() => setIsPdfDialogOpen(false)}
+      />
 
       {/* Subtle Toast Feedback */}
       {toast && (
