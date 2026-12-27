@@ -1,6 +1,12 @@
 import { useRef, useState } from 'react';
-import { Building2, ImagePlus, Trash2, Upload } from 'lucide-react';
+import { Building2, ImagePlus, PenTool, Trash2, Upload } from 'lucide-react';
 import type { BusinessInfo } from '../types/invoice';
+import {
+  createDefaultLogoConfig,
+  extractInitialsFromBusinessName,
+  type LogoConfig,
+} from '../utils/logoGenerator';
+import { LogoCreatorModal } from './LogoCreatorModal';
 import { Field } from './ui/Field';
 import { getInputClasses } from './ui/inputStyles';
 import { SectionCard } from './ui/SectionCard';
@@ -23,6 +29,11 @@ export function BusinessDetails({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [logoError, setLogoError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isCreatorOpen, setIsCreatorOpen] = useState(false);
+  const [savedLogoConfig, setSavedLogoConfig] = useState<LogoConfig | null>(null);
+  const [creatorInitialConfig, setCreatorInitialConfig] = useState<LogoConfig>(() =>
+    createDefaultLogoConfig(business.name),
+  );
 
   const updateField = <K extends keyof BusinessInfo>(key: K, value: BusinessInfo[K]) => {
     onChange({ ...business, [key]: value });
@@ -54,6 +65,29 @@ export function BusinessDetails({
     reader.readAsDataURL(file);
   };
 
+  const handleOpenCreator = () => {
+    if (savedLogoConfig) {
+      if (savedLogoConfig.initials === 'FV' && business.name.trim()) {
+        setCreatorInitialConfig({
+          ...savedLogoConfig,
+          initials: extractInitialsFromBusinessName(business.name),
+        });
+      } else {
+        setCreatorInitialConfig(savedLogoConfig);
+      }
+    } else {
+      setCreatorInitialConfig(createDefaultLogoConfig(business.name));
+    }
+    setIsCreatorOpen(true);
+  };
+
+  const handleApplyCreatedLogo = (dataUrl: string, config: LogoConfig) => {
+    setLogoError(null);
+    setSavedLogoConfig(config);
+    updateField('logoDataUrl', dataUrl);
+    setIsCreatorOpen(false);
+  };
+
   return (
     <SectionCard
       id="section-business"
@@ -62,11 +96,22 @@ export function BusinessDetails({
       icon={<Building2 className="h-4 w-4" />}
     >
       <div className="space-y-4">
-        {/* Logo uploader */}
+        {/* Logo uploader & Lettermark Creator */}
         <div>
-          <span className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-[#F1F5F2]">
-            Business Logo
-          </span>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-zinc-700 dark:text-[#F1F5F2]">
+              Business Logo
+            </span>
+            <button
+              type="button"
+              onClick={handleOpenCreator}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 shadow-2xs transition-colors hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-800 dark:border-[#303A34] dark:bg-[#202724] dark:text-[#F1F5F2] dark:hover:border-emerald-500/45 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-300"
+            >
+              <PenTool className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <span>Create a Logo</span>
+            </button>
+          </div>
+
           <input
             ref={fileInputRef}
             type="file"
@@ -79,7 +124,7 @@ export function BusinessDetails({
           />
 
           {business.logoDataUrl ? (
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/70 p-3 dark:border-[#303A34] dark:bg-[#202724]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50/70 p-3 dark:border-[#303A34] dark:bg-[#202724]">
               <div className="flex items-center gap-3.5">
                 <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-stone-200 bg-white p-1.5 shadow-2xs dark:border-[#303A34] dark:bg-white/95">
                   <img
@@ -90,7 +135,7 @@ export function BusinessDetails({
                 </div>
                 <div>
                   <p className="text-xs font-medium text-zinc-800 dark:text-[#F1F5F2]">
-                    Logo uploaded
+                    Logo ready
                   </p>
                   <p className="text-[11px] text-zinc-500 dark:text-[#A0AAA4]">
                     Stored locally in browser memory
@@ -225,6 +270,18 @@ export function BusinessDetails({
           />
         </Field>
       </div>
+
+      <LogoCreatorModal
+        isOpen={isCreatorOpen}
+        businessName={business.name}
+        initialConfig={creatorInitialConfig}
+        onApply={handleApplyCreatedLogo}
+        onClose={() => setIsCreatorOpen(false)}
+        onSwitchToUpload={() => {
+          setIsCreatorOpen(false);
+          window.setTimeout(() => fileInputRef.current?.click(), 50);
+        }}
+      />
     </SectionCard>
   );
 }

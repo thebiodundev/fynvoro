@@ -49,6 +49,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+.logo-checkerboard {
+  background-color: #fafaf9;
+  background-image:
+    linear-gradient(45deg, #e7e5e4 25%, transparent 25%),
+    linear-gradient(-45deg, #e7e5e4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7e5e4 75%),
+    linear-gradient(-45deg, transparent 75%, #e7e5e4 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+}
+
+.dark .logo-checkerboard {
+  background-color: #141917;
+  background-image:
+    linear-gradient(45deg, #202724 25%, transparent 25%),
+    linear-gradient(-45deg, #202724 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #202724 75%),
+    linear-gradient(-45deg, transparent 75%, #202724 75%);
+}
+
 /* Isolate the A4 invoice paper from dark-mode styles and color-scheme inheritance */
 .invoice-sheet-paper {
   color-scheme: light;
